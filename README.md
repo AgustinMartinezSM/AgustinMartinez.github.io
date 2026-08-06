@@ -1,153 +1,180 @@
-## 🇪🇸 Descripción (Español)
+# Agustín Martínez — Personal Portfolio
 
-¡Bienvenido/a a mi portfolio personal! Esta es una landing page que he desarrollado desde cero para mostrar mis habilidades como programador, mis proyectos y mi trayectoria profesional. Está diseñada para ser una presentación digital limpia, moderna y fácil de navegar.
+Personal portfolio of **Agustín Martínez**, Backend & Full Stack Developer from Argentina.
+A single-page static site presenting my professional profile, experience, projects and
+technical skills, in English and Spanish.
 
-El sitio está desplegado utilizando GitHub Pages y puedes visitarlo en vivo aquí:
-**Sitio en Vivo: [https://agustinmartinezsm.github.io/](https://agustinmartinezsm.github.io/)**
+**Live site:** https://agustinmartinezsm.github.io/AgustinMartinez.github.io/
 
-### ✨ Características Principales
+> **Note on the URL.** This repository is named `AgustinMartinez.github.io`, while the GitHub
+> account is `AgustinMartinezSM`. Because those don't match, GitHub Pages publishes it as a
+> *project site* under `/AgustinMartinez.github.io/` rather than as a user site at
+> `https://agustinmartinezsm.github.io/`, which returns 404. To serve it from the root domain,
+> the repository would have to be renamed to `AgustinMartinezSM.github.io` — after which the
+> canonical URL in `index.html` and the links in this file need updating.
 
-* **Diseño Responsivo:** Totalmente adaptable a diferentes tamaños de pantalla (escritorio, tablets y móviles).
-* **Selector de Tema:** Permite cambiar entre modo claro y modo oscuro para una mejor experiencia visual.
-* **Animaciones Dinámicas:**
-    * Efecto de máquina de escribir en el subtítulo del héroe (usando Typed.js).
-    * Animaciones sutiles al hacer scroll para cargar el contenido de forma gradual.
-* **Navegación Fluida:** Scroll suave al navegar entre las secciones.
-* **Formulario de Contacto Funcional:** Integrado con Netlify para el envío de mensajes (aunque la página esté en GitHub Pages, el formulario puede apuntar a Netlify si así se configura, o ser un `mailto`).
-    * _Nota: Si usas el formulario con Netlify, asegúrate de que el `action` del formulario apunte a tu endpoint de Netlify o que Netlify esté configurado para detectar formularios en tu repo de GitHub Pages si lo soporta directamente para sitios estáticos._
-    * _Si el formulario actual solo usa `mailto:`, es un enlace directo al cliente de correo._
-* **Optimización:** Código limpio y bien estructurado para un buen rendimiento.
-
-### 🛠️ Tecnologías Utilizadas
-
-* **Frontend:**
-    * HTML5
-    * CSS3 (Flexbox, Grid, Variables CSS)
-    * JavaScript (Vanilla JS, ES6+)
-* **Librerías JavaScript:**
-    * [Typed.js](https://github.com/mattboldt/typed.js/): Para el efecto de máquina de escribir.
-    * [Font Awesome](https://fontawesome.com/): Para los íconos.
-* **Despliegue:**
-    * GitHub Pages
-* **Herramientas de Desarrollo:**
-    * Git y GitHub (Control de versiones y hosting del repositorio)
-    * Visual Studio Code / IntelliJ IDEA (Entornos de desarrollo)
-    * Herramientas de desarrollador del navegador
-
-### 📂 Estructura del Proyecto (Simplificada)
-
-/
-├── css/
-│   └── style.css         # Hoja de estilos principal
-├── js/
-│   └── script.js         # Lógica JavaScript
-├── images/
-│   └── miFoto.jpeg       # Tu foto de perfil
-│   └── hero-background.jpg # Imagen de fondo del héroe (si la usas)
-│   └── (otras imágenes...)
-├── documents/
-│   └── miCV.pdf          # Tu Currículum Vitae en PDF
-├── index.html            # Archivo principal HTML
-└── README.md             # Este archivo
-
-
-### 🚀 Cómo Empezar (Desarrollo Local)
-
-1.  Clona el repositorio:
-    ```bash
-    git clone [https://github.com/AgustinMartinezSM/AgustinMartinez.github.io.git](https://github.com/AgustinMartinezSM/AgustinMartinez.github.io.git)
-    ```
-2.  Navega a la carpeta del proyecto:
-    ```bash
-    cd AgustinMartinez.github.io
-    ```
-3.  Abre el archivo `index.html` directamente en tu navegador web.
-
-### ✉️ Contacto
-
-Si tienes alguna pregunta, sugerencia o simplemente quieres conectar, puedes encontrarme en:
-
-* **LinkedIn:** [AgustinSM2000](https://www.linkedin.com/in/AgustinSM2000)
-* **GitHub:** [AgustinMartinezSM](https://github.com/AgustinMartinezSM)
-* **Email:** [agustinsm2000@gmail.com](mailto:agustinsm2000@gmail.com)
+*[Versión en español más abajo.](#español)*
 
 ---
-</div>
 
-<div id="description-english">
+## Features
 
-## EN Description (English)
+- **Bilingual (EN/ES)** — every string, including `aria-label`s, `alt` text, the page `<title>`
+  and the meta description, driven by a single translation dictionary. The choice persists in
+  `localStorage`.
+- **Light and dark themes** — follows the operating system preference until the visitor picks
+  one explicitly; applied before first paint so there is no flash of the wrong theme.
+- **Responsive** — verified with no horizontal overflow at 320, 375, 768, 1024 and 1440 px.
+- **Accessible** — semantic landmarks, one `<h1>`, no skipped heading levels, a skip link,
+  visible focus rings, keyboard-operable menu with `Escape` to close, and `prefers-reduced-motion`
+  support.
+- **Zero third-party requests** — no icon fonts, no web fonts, no JS libraries. Icons are an
+  inline SVG sprite; typography uses the system font stack.
+- **No build step** — plain HTML, CSS and JavaScript, served exactly as committed.
 
-Welcome to my personal portfolio! This is a landing page I've developed from scratch to showcase my programming skills, projects, and professional background. It's designed to be a clean, modern, and easy-to-navigate digital introduction.
+## Tech stack
 
-The site is deployed using GitHub Pages and you can visit it live here:
-**Live Site: [https://agustinmartinezsm.github.io/](https://agustinmartinezsm.github.io/)**
+| Area | Choice |
+| --- | --- |
+| Markup | HTML5, semantic sections, JSON-LD `Person` structured data |
+| Styling | CSS3 — custom properties, Grid, Flexbox, `color-mix()`, container-less design tokens |
+| Behaviour | Vanilla JavaScript (ES5-compatible syntax, IIFE-scoped) |
+| Icons | Inline SVG sprite (`<symbol>` + `<use>`) |
+| Hosting | GitHub Pages |
 
-### ✨ Key Features
+No frameworks, bundlers, package manager or dependencies are used.
 
-* **Responsive Design:** Fully adaptable to different screen sizes (desktop, tablets, and mobile).
-* **Theme Switcher:** Allows toggling between light and dark modes for a better visual experience.
-* **Dynamic Animations:**
-    * Typewriter effect in the hero subtitle (using Typed.js).
-    * Subtle scroll animations to load content gradually.
-* **Smooth Navigation:** Smooth scrolling when navigating between sections.
-* **Functional Contact Form:** Integrated with Netlify for message submission (although the page is on GitHub Pages, the form can point to Netlify if configured, or be a `mailto` link).
-    * _Note: If using the form with Netlify, ensure the form `action` points to your Netlify endpoint or that Netlify is set up to detect forms in your GitHub Pages repo if it supports it directly for static sites._
-    * _If the current form only uses `mailto:`, it's a direct link to the email client._
-* **Optimization:** Clean and well-structured code for good performance.
+## Project structure
 
-### 🛠️ Technologies Used
-
-* **Frontend:**
-    * HTML5
-    * CSS3 (Flexbox, Grid, CSS Variables)
-    * JavaScript (Vanilla JS, ES6+)
-* **JavaScript Libraries:**
-    * [Typed.js](https://github.com/mattboldt/typed.js/): For the typewriter effect.
-    * [Font Awesome](https://fontawesome.com/): For icons.
-* **Deployment:**
-    * GitHub Pages
-* **Development Tools:**
-    * Git & GitHub (Version control and repository hosting)
-    * Visual Studio Code / IntelliJ IDEA (Development environments)
-    * Browser Developer Tools
-
-### 📂 Project Structure (Simplified)
-
-/
+```
+.
 ├── css/
-│   └── style.css         # Main stylesheet
-├── js/
-│   └── script.js         # JavaScript logic
-├── images/
-│   └── miFoto.jpeg       # Your profile picture
-│   └── hero-background.jpg # Hero background image (if used)
-│   └── (other images...)
+│   └── style.css                  Design tokens, layout, components, responsive rules
 ├── documents/
-│   └── miCV.pdf          # Your Curriculum Vitae in PDF
-├── index.html            # Main HTML file
-└── README.md             # This file
+│   └── Agustin-Martinez-CV.pdf    Downloadable resume
+├── images/
+│   ├── agustin-martinez.jpg       Portrait (640×640)
+│   ├── apple-touch-icon.png       180×180 home-screen icon
+│   └── og-card.png                1200×630 social preview card
+├── js/
+│   └── script.js                  Translations + theme, language, menu, scrollspy, copy-email
+├── favicon.ico                    32×32 fallback icon
+├── favicon.svg                    AM monogram
+├── index.html                     Entire page
+└── README.md
+```
 
+## Running locally
 
-### 🚀 Getting Started (Local Development)
+The site is fully static, so opening the file directly works for a quick look:
 
-1.  Clone the repository:
-    ```bash
-    git clone [https://github.com/AgustinMartinezSM/AgustinMartinez.github.io.git](https://github.com/AgustinMartinezSM/AgustinMartinez.github.io.git)
-    ```
-2.  Navigate to the project folder:
-    ```bash
-    cd AgustinMartinez.github.io
-    ```
-3.  Open the `index.html` file directly in your web browser.
+```bash
+start index.html
+```
 
-### ✉️ Contact
+Some features behave correctly only over HTTP — the clipboard API requires a secure context
+(`localhost` counts) — so prefer a local server:
 
-If you have any questions, suggestions, or just want to connect, you can find me on:
+```bash
+npx --yes serve . -l 4173
+```
 
-* **LinkedIn:** [AgustinSM2000](https://www.linkedin.com/in/AgustinSM2000)
-* **GitHub:** [AgustinMartinezSM](https://github.com/AgustinMartinezSM)
-* **Email:** [agustinsm2000@gmail.com](mailto:agustinsm2000@gmail.com)
+Then open `http://localhost:4173`.
+
+## Deployment
+
+GitHub Pages serves the repository directly; there is nothing to build.
+
+- **Source:** branch `master`, folder `/` (root)
+- Pushing to `master` publishes the change.
+- Asset paths are **relative** (`css/style.css`, not `/css/style.css`) because the site is served
+  from a subpath. Keep them relative or the published site will break.
+
+## Accessibility
+
+Verified in-browser during development:
+
+- One `<h1>`; 36 headings with no skipped levels.
+- `header` / `nav` / `main` / `footer` landmarks, and every section labelled via
+  `aria-labelledby`.
+- Skip link is the first item in the tab order.
+- All 26 decorative icons carry `aria-hidden="true"`; every image has an `alt`.
+- Every link and button has an accessible name; duplicated labels ("View code") are
+  disambiguated with an `aria-label` that still begins with the visible text (WCAG 2.5.3).
+- The mobile menu exposes `aria-expanded`, closes on `Escape`, on outside click and on
+  navigation, and returns focus to its trigger.
+- Text contrast measured at 6.3:1 to 17.9:1 across both themes — above the WCAG AA 4.5:1
+  threshold, most of it above AAA.
+- `prefers-reduced-motion: reduce` disables transitions, reveal animations and smooth scrolling.
+- Content is visible without JavaScript; reveal animations are opt-in via a `js` class on
+  `<html>`.
+
+## SEO
+
+- Descriptive `<title>` and meta description, both translated with the interface.
+- Canonical URL, Open Graph and Twitter card tags with a real 1200×630 preview image.
+- JSON-LD `Person` structured data (job title, education, profiles, skills).
+- `lang` attribute updated when the language changes; `og:locale:alternate` declared.
+- Favicon (SVG) and Apple touch icon.
+
+## Contact
+
+- **Email:** agustinsm2000@gmail.com
+- **LinkedIn:** [in/AgustinSM2000](https://www.linkedin.com/in/AgustinSM2000)
+- **GitHub:** [AgustinMartinezSM](https://github.com/AgustinMartinezSM)
+
+## Status
+
+Active. The site reflects my current profile; project entries state their real stage
+(in production or in development) and are updated as those projects progress.
 
 ---
-</div>
+
+<a id="español"></a>
+
+## 🇪🇸 Español
+
+Portfolio personal de **Agustín Martínez**, Desarrollador Backend y Full Stack de Argentina.
+Es un sitio estático de una sola página que presenta mi perfil profesional, experiencia,
+proyectos y tecnologías, en inglés y español.
+
+**Sitio publicado:** https://agustinmartinezsm.github.io/AgustinMartinez.github.io/
+
+> **Sobre la URL.** El repositorio se llama `AgustinMartinez.github.io` pero la cuenta de GitHub
+> es `AgustinMartinezSM`. Como no coinciden, GitHub Pages lo publica como *sitio de proyecto*
+> bajo `/AgustinMartinez.github.io/` y no como sitio de usuario en
+> `https://agustinmartinezsm.github.io/`, que devuelve 404. Para servirlo desde la raíz habría
+> que renombrar el repositorio a `AgustinMartinezSM.github.io` y luego actualizar la URL
+> canónica en `index.html` y los enlaces de este archivo.
+
+### Características
+
+- **Bilingüe (EN/ES)**, incluyendo `aria-label`, textos `alt`, `<title>` y meta description.
+  La preferencia se guarda en `localStorage`.
+- **Tema claro y oscuro**, que sigue la preferencia del sistema hasta que se elige uno
+  explícitamente y se aplica antes del primer render.
+- **Responsive**, verificado sin scroll horizontal en 320, 375, 768, 1024 y 1440 px.
+- **Accesible**: HTML semántico, un solo `<h1>`, enlace para saltar al contenido, foco visible,
+  menú operable por teclado y soporte de `prefers-reduced-motion`.
+- **Sin dependencias externas**: sin librerías JS, sin fuentes web ni de íconos.
+- **Sin proceso de build**: HTML, CSS y JavaScript servidos tal como están en el repositorio.
+
+### Ejecución local
+
+```bash
+npx --yes serve . -l 4173
+```
+
+Después abrir `http://localhost:4173`.
+
+### Despliegue
+
+GitHub Pages publica el repositorio directamente desde la rama `master`, carpeta raíz. No hay
+nada que compilar. Las rutas a los recursos son **relativas** porque el sitio se sirve desde un
+subdirectorio: si se cambian a rutas absolutas, el sitio publicado deja de funcionar.
+
+### Contacto
+
+- **Correo:** agustinsm2000@gmail.com
+- **LinkedIn:** [in/AgustinSM2000](https://www.linkedin.com/in/AgustinSM2000)
+- **GitHub:** [AgustinMartinezSM](https://github.com/AgustinMartinezSM)

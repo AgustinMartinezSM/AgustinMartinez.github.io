@@ -1,488 +1,762 @@
-// --- Lógica para el Menú Hamburguesa ---
-const menuToggleButton = document.querySelector('.menu-toggle');
-const mainNav = document.querySelector('header nav ul');
+/* ==========================================================================
+   Agustín Martínez — portfolio behaviour
+   Vanilla JS, no dependencies. Each concern is initialised on its own so a
+   missing element never stops the rest of the page from working.
+   ========================================================================== */
+(function () {
+  "use strict";
 
-if (menuToggleButton && mainNav) {
-    menuToggleButton.addEventListener('click', () => {
-        mainNav.classList.toggle('active');
-        if (mainNav.classList.contains('active')) {
-            menuToggleButton.setAttribute('aria-label', 'Cerrar menú');
-        } else {
-            menuToggleButton.setAttribute('aria-label', 'Mostrar menú');
-        }
-    });
-} else {
-    console.error("No se encontró el botón de menú o la lista de navegación.");
-}
+  /* ------------------------------------------------------------------
+     Translations
+     Every user-facing string lives here. Keys map to data-i18n
+     attributes in the markup.
+     ------------------------------------------------------------------ */
+  var I18N = {
+    en: {
+      "doc.title": "Agustín Martínez | Backend & Full Stack Developer",
+      "meta.description": "Backend and Full Stack Developer from Argentina building secure web applications with Java, Spring Boot, Node.js, NestJS, Next.js, TypeScript and PostgreSQL.",
 
-document.querySelectorAll('header nav a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
+      "a11y.skip": "Skip to main content",
+      "a11y.langGroup": "Language",
+      "a11y.themeToLight": "Switch to light theme",
+      "a11y.themeToDark": "Switch to dark theme",
+      "a11y.menuOpen": "Open menu",
+      "a11y.menuClose": "Close menu",
+      "a11y.profiles": "Professional profiles",
+      "a11y.backToTop": "Back to top",
 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth'
-            });
-            if (mainNav && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                menuToggleButton.setAttribute('aria-label', 'Mostrar menú');
-            }
-        }
-    });
-});
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.experience": "Experience",
+      "nav.projects": "Projects",
+      "nav.skills": "Skills",
+      "nav.contact": "Contact",
 
-// --- Lógica para Animaciones al Hacer Scroll ---
-const animatedElements = document.querySelectorAll('.scroll-animate');
+      "hero.eyebrow": "Open to backend & full stack roles",
+      "hero.role": "Backend & Full Stack Developer",
+      "hero.lead": "I build and deploy web applications end to end — REST APIs, JWT authentication, role-based permissions, relational databases and automated test suites, running in production.",
+      "hero.location": "Mar del Plata, Argentina",
+      "hero.ctaProjects": "View projects",
+      "hero.ctaResume": "View resume",
+      "hero.email": "Email",
+      "hero.photoAlt": "Portrait of Agustín Martínez",
 
-if (animatedElements.length > 0) {
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-    const observerCallback = (entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    };
-    const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
-    animatedElements.forEach(el => {
-        scrollObserver.observe(el);
-    });
-}
+      "about.kicker": "About",
+      "about.title": "Who I am",
+      "about.p1": "I'm a backend and full stack developer and a University Programming Technician, based in Mar del Plata, Argentina. I build and deploy web applications, and I teach Programming and Systems at Universidad Tecnológica Nacional (UTN).",
+      "about.p2": "I built DondeEntreno, a platform running in production with Java, Spring Boot, React, Next.js, TypeScript and PostgreSQL, covering REST APIs, JWT authentication, roles, administrative flows and more than 200 automated tests. I'm currently building HelpDesk AI with Node.js and NestJS, applying modular architecture, messaging, caching, observability and testing.",
+      "about.p3": "Teaching shaped how I work: I break complex problems into clear steps, document the decisions behind them and explain technical trade-offs so a team can follow the reasoning. I'm looking to join a team where I can keep growing and contribute solid technical judgement.",
+      "about.factRole": "Role",
+      "about.factRoleValue": "Backend & Full Stack Developer",
+      "about.factLocation": "Location",
+      "about.factLocationValue": "Mar del Plata, Buenos Aires, Argentina",
+      "about.factEducation": "Education",
+      "about.factEducationValue": "University Programming Technician — UTN",
+      "about.factTeaching": "Teaching",
+      "about.factTeachingValue": "Programming and Systems — UTN",
+      "about.factFocus": "Main focus",
+      "about.factLanguages": "Languages",
+      "about.factLanguagesValue": "Spanish (native) · English (intermediate)",
 
-// --- Datos de los Proyectos para las Modales ---
-const projectsData = [
-    {
-        id: "project1",
-        title: "Hotel Management Application",
-        image: "images/ManagerHotelApp.png",
-        description: `
-            <p>This system is designed to streamline the organization of a hotel by efficiently managing its rooms, guests, and customer interactions. It provides a comprehensive suite of features to handle daily hotel operations.</p>
-            <strong>Key functionalities include:</strong>
-            <ul>
-                <li>Room reservations and booking management.</li>
-                <li>Guest check-in and check-out processes.</li>
-                <li>Real-time tracking of room status: occupied, available, or unavailable (with reasons for unavailability).</li>
-                <li>Reporting on room availability for specified periods.</li>
-                <li>Generation of detailed guest reports (name, ID, origin, address, etc.).</li>
-                <li>Optional feature: maintaining a history of guest stays at the hotel.</li>
-            </ul>
-            <p>This project is currently being finalized, focusing on robust performance and user-friendly interface.</p>
-        `,
-        technologies: ["Java (OOP)", "Spring Boot (Example)", "MySQL (Example)"],
-        githubLink: "#",
-        githubLinkText: "Code (In Progress)",
-        demoLink: "#",
-        demoLinkText: "Demo (Coming Soon)"
+      "exp.kicker": "Experience",
+      "exp.title": "What I've been working on",
+      "exp.job1.role": "Independent Software Development",
+      "exp.job1.org": "Self-directed products",
+      "exp.job1.period": "2026 — Present",
+      "exp.job1.summary": "I design, build and deploy my own web products from requirements through to production, handling both sides of the stack.",
+      "exp.job1.b1": "Turn product ideas into defined features, data models and delivery stages.",
+      "exp.job1.b2": "Build REST APIs with DTOs, input validation and structured error handling.",
+      "exp.job1.b3": "Implement authentication and role-based authorization.",
+      "exp.job1.b4": "Model relational schemas and work with PostgreSQL.",
+      "exp.job1.b5": "Cover critical flows with unit and integration test suites.",
+      "exp.job1.b6": "Deploy frontend, backend and database to managed cloud platforms.",
+      "exp.job1.b7": "Document APIs and technical decisions, and work day to day with Git and GitHub.",
+      "exp.job2.role": "University Lecturer in Programming and Systems",
+      "exp.job2.org": "Universidad Tecnológica Nacional — Mar del Plata, Argentina",
+      "exp.job2.summary": "I teach programming and operating systems, covering both theory and practical classes.",
+      "exp.job2.b1": "Teach and support students in C programming, Computer Architecture and Operating Systems.",
+      "exp.job2.b2": "Cover processes, threads, concurrency, semaphores and scheduling.",
+      "exp.job2.b3": "Prepare course material, exercises, assessments and tutorials.",
+      "exp.job2.b4": "Explain technical concepts and mentor students through academic projects.",
+      "exp.job3.role": "Freelance Programming Tutor",
+      "exp.job3.org": "Independent instructor",
+      "exp.job3.period": "2023 — Present",
+      "exp.job3.b1": "One-to-one programming classes and exam preparation.",
+      "exp.job3.b2": "Guidance on problem solving and academic projects.",
+
+      "edu.title": "Education & certifications",
+      "edu.degree": "University Programming Technician",
+      "edu.degreeDate": "March 2023",
+      "edu.course": "Spring Boot course",
+      "edu.courseDate": "March 2025",
+
+      "projects.kicker": "Projects",
+      "projects.title": "Featured work",
+      "projects.lead": "Products I designed and built. Each entry states its actual stage — running in production, or still in development.",
+      "projects.status.live": "In production",
+      "projects.status.dev": "In development",
+      "projects.featuresLabel": "Key features",
+      "projects.scopeLabel": "Scope so far",
+      "projects.builtLabel": "Built so far",
+      "projects.roleLabel": "My role & technical decisions",
+      "projects.techLabel": "Technologies used",
+      "projects.visitSite": "Visit site",
+      "projects.viewCode": "View code",
+      "projects.alsoTitle": "Also worth a look",
+
+      "projects.de.type": "Full stack web platform · Deployed",
+      "projects.de.period": "March 2026 — Present",
+      "projects.de.problem": "Finding sports activities in a given city usually means digging through scattered social media pages. DondeEntreno brings discovery, publication and administration of sports activities into one place, organised by city.",
+      "projects.de.f1": "Discover, publish and manage sports activities by city.",
+      "projects.de.f2": "Differentiated permissions for users, publishers and administrators.",
+      "projects.de.f3": "Complete request, review, approval and publication flow.",
+      "projects.de.f4": "More than 200 automated tests covering the critical flows.",
+      "projects.de.role": "I built and deployed the whole product: a REST API in Spring Boot over PostgreSQL with JWT authentication and role-based permissions, and the React/Next.js frontend in TypeScript. Each layer is deployed separately — frontend on Vercel, backend on Render, database on Supabase.",
+      /* Accessible names start with the visible label so voice control still
+         matches what the user reads (WCAG 2.5.3). */
+      "projects.de.visitAria": "Visit site — DondeEntreno",
+      "projects.de.codeAria": "View code — DondeEntreno",
+      "projects.hd.codeAria": "View code — HelpDesk AI",
+      "projects.oc.codeAria": "View code — OficiosCerca",
+      "projects.portfolio.codeAria": "View code — this portfolio",
+
+      "projects.hd.type": "Ticket management platform · Independent project",
+      "projects.hd.period": "May 2026 — Present",
+      "projects.hd.problem": "Support teams need tickets routed, tracked and answered without losing context. HelpDesk AI is a ticket management platform built around a modular architecture, with AI assisting the people who handle the queue rather than replacing them.",
+      "projects.hd.f1": "Ticket management with JWT authentication and role-based access.",
+      "projects.hd.f2": "Modular architecture with a BFF/API gateway layer.",
+      "projects.hd.f3": "REST APIs documented with Swagger/OpenAPI.",
+      "projects.hd.f4": "Docker, Redis and RabbitMQ for caching, messaging and asynchronous processing.",
+      "projects.hd.f5": "Log traceability and observability to support scaling.",
+      "projects.hd.f6": "AI, via the Helpi assistant, to summarise and classify tickets and suggest replies — always with human validation.",
+      "projects.hd.role": "I'm designing and building it on my own, with Node.js, NestJS, React/Next.js, TypeScript and PostgreSQL. The architecture is modular and message-driven so slow work runs asynchronously instead of blocking a request, and every AI-generated suggestion stays under human review and is covered by automated tests.",
+      "projects.hd.note": "No public deployment yet — the repository is the best place to see the current state.",
+
+      "projects.oc.type": "Local services marketplace · Independent project",
+      "projects.oc.period": "June 2026 — Present",
+      "projects.oc.problem": "A local marketplace connecting clients with nearby trade professionals. Because it handles personal contact details and job requests, most of the work has gone into getting permissions and data privacy right.",
+      "projects.oc.f1": "Marketplace connecting clients with trade professionals.",
+      "projects.oc.f2": "Role-based authentication with schema validation using Zod.",
+      "projects.oc.f3": "Controls against IDOR, plus privacy rules over personal data.",
+      "projects.oc.f4": "Database transactions and idempotency for safe retries.",
+      "projects.oc.f5": "A suite of 122 automated tests, including integration against a real PostgreSQL instance.",
+      "projects.oc.role": "I'm building it with Next.js, TypeScript, Prisma and PostgreSQL. The test suite exhaustively validates permissions and state transitions, because on a marketplace an authorization mistake exposes one user's data to another — that risk drove most of the design decisions.",
+
+      "projects.portfolio.title": "This portfolio",
+      "projects.portfolio.desc": "Static site built without a framework or build step: semantic HTML, modern CSS, modular JavaScript, a bilingual interface, light and dark themes and an accessible responsive layout. Published with GitHub Pages.",
+      "projects.hotel.title": "Hotel Management Application",
+      "projects.hotel.desc": "Academic project from my degree: a system in Java for managing hotel rooms, reservations and guest check-in and check-out, used to practise object-oriented design. Kept here as coursework — there is no public repository or demo for it.",
+      "projects.hotel.note": "Academic coursework · No public code or demo",
+
+      "skills.kicker": "Skills",
+      "skills.title": "Technologies & practices",
+      "skills.backend": "Backend",
+      "skills.frontend": "Frontend",
+      "skills.data": "Databases & messaging",
+      "skills.architecture": "Architecture & security",
+      "skills.testing": "Testing & quality",
+      "skills.infra": "Infrastructure & tools",
+      "skills.responsive": "Responsive design",
+      "skills.authn": "Authentication",
+      "skills.rbac": "Role-based authorization",
+      "skills.async": "Asynchronous communication",
+      "skills.unitTesting": "Unit testing",
+      "skills.integrationTesting": "Integration testing",
+      "skills.ai.title": "AI-assisted development",
+      "skills.ai.p1": "AI tools are part of my workflow. I use them to speed up analysis, refactoring and debugging, and to explore alternatives, draft implementations, review code, spot risks, write documentation and propose tests.",
+      "skills.ai.p2": "I define the requirements, make the design decisions, review every change, validate the results, run the tests and fix what breaks. The technical responsibility for the solution stays with me.",
+
+      "approach.kicker": "Approach",
+      "approach.title": "How I work",
+      "approach.a1.t": "Understand the problem",
+      "approach.a1.d": "Before writing code I get clear on what the product needs to do and for whom.",
+      "approach.a2.t": "Split the work into stages",
+      "approach.a2.d": "Large features get broken into steps that can be finished, tested and reviewed on their own.",
+      "approach.a3.t": "Design before implementing",
+      "approach.a3.d": "Data model and API contracts come first, so the implementation has something to follow.",
+      "approach.a4.t": "Security and data privacy",
+      "approach.a4.d": "Access rules and protection of personal data are part of the design, not bolted on later.",
+      "approach.a5.t": "Test and review",
+      "approach.a5.d": "Automated tests cover the critical flows, and I read back every change before it ships.",
+      "approach.a6.t": "Document and iterate",
+      "approach.a6.d": "Decisions and APIs get written down, then improved as the product grows.",
+
+      "resume.title": "Resume",
+      "resume.lead": "A one-page summary of my experience, projects, education and technical skills.",
+      "resume.view": "View resume",
+      "resume.download": "Download PDF",
+
+      "contact.kicker": "Contact",
+      "contact.title": "Get in touch",
+      "contact.lead": "Open to backend and full stack roles. The quickest way to reach me is email or LinkedIn.",
+      "contact.email": "Email",
+      "contact.sendEmail": "Send email",
+      "contact.copy": "Copy",
+      "contact.copied": "Email copied to clipboard.",
+      "contact.copyFailed": "Couldn't copy automatically — please select the address manually.",
+      "contact.connect": "Connect",
+      "contact.seeRepos": "See repositories",
+
+      "footer.rights": "All rights reserved.",
+      "footer.built": "Built with HTML, CSS and JavaScript. Published on GitHub Pages."
     },
-    {
-        id: "project2",
-        title: "My Personal Landing Page",
-        image: "images/MiLandingPage.png",
-        description: `
-            <p>This landing page serves as my personal digital portfolio, developed entirely from scratch. The primary goal was to create a clean, modern, and easily navigable platform to showcase my programming skills, projects, and professional background.</p>
-            <p>It features a responsive design adaptable to all devices, a theme switcher for light/dark modes, subtle scroll animations for a dynamic user experience, and a typewriter effect for the hero section subtitle using Typed.js. The contact form is validated client-side for enhanced usability.</p>
-        `,
-        technologies: ["HTML5", "CSS3 (Flexbox, Grid, Variables)", "JavaScript (ES6+)", "Typed.js", "Font Awesome", "Git/GitHub"],
-        githubLink: "https://github.com/AgustinMartinezSM/AgustinMartinez.github.io",
-        githubLinkText: "View Code (GitHub)",
-        demoLink: "https://agustinmartinezsm.github.io/",
-        demoLinkText: "View Live Demo"
+
+    es: {
+      "doc.title": "Agustín Martínez | Desarrollador Backend y Full Stack",
+      "meta.description": "Desarrollador Backend y Full Stack de Argentina. Construyo aplicaciones web seguras con Java, Spring Boot, Node.js, NestJS, Next.js, TypeScript y PostgreSQL.",
+
+      "a11y.skip": "Ir al contenido principal",
+      "a11y.langGroup": "Idioma",
+      "a11y.themeToLight": "Cambiar a tema claro",
+      "a11y.themeToDark": "Cambiar a tema oscuro",
+      "a11y.menuOpen": "Abrir menú",
+      "a11y.menuClose": "Cerrar menú",
+      "a11y.profiles": "Perfiles profesionales",
+      "a11y.backToTop": "Volver arriba",
+
+      "nav.home": "Inicio",
+      "nav.about": "Sobre mí",
+      "nav.experience": "Experiencia",
+      "nav.projects": "Proyectos",
+      "nav.skills": "Tecnologías",
+      "nav.contact": "Contacto",
+
+      "hero.eyebrow": "Disponible para roles backend y full stack",
+      "hero.role": "Desarrollador Backend y Full Stack",
+      "hero.lead": "Construyo y despliego aplicaciones web de punta a punta: APIs REST, autenticación JWT, permisos por roles, bases de datos relacionales y suites de pruebas automatizadas, funcionando en producción.",
+      "hero.location": "Mar del Plata, Argentina",
+      "hero.ctaProjects": "Ver proyectos",
+      "hero.ctaResume": "Ver CV",
+      "hero.email": "Correo",
+      "hero.photoAlt": "Retrato de Agustín Martínez",
+
+      "about.kicker": "Sobre mí",
+      "about.title": "Quién soy",
+      "about.p1": "Soy desarrollador backend y full stack y Técnico Universitario en Programación, radicado en Mar del Plata, Argentina. Construyo y despliego aplicaciones web, y además soy docente de Programación y Sistemas en la Universidad Tecnológica Nacional (UTN).",
+      "about.p2": "Desarrollé DondeEntreno, una plataforma en producción con Java, Spring Boot, React, Next.js, TypeScript y PostgreSQL, que incluye APIs REST, autenticación JWT, roles, flujos administrativos y más de 200 pruebas automatizadas. Actualmente desarrollo HelpDesk AI con Node.js y NestJS, aplicando arquitectura modular, mensajería, caché, observabilidad y testing.",
+      "about.p3": "La docencia definió mi forma de trabajar: divido los problemas complejos en pasos claros, documento las decisiones que hay detrás y explico las alternativas técnicas para que un equipo pueda seguir el razonamiento. Busco sumarme a un equipo donde pueda seguir creciendo y aportar criterio técnico.",
+      "about.factRole": "Rol",
+      "about.factRoleValue": "Desarrollador Backend y Full Stack",
+      "about.factLocation": "Ubicación",
+      "about.factLocationValue": "Mar del Plata, Buenos Aires, Argentina",
+      "about.factEducation": "Formación",
+      "about.factEducationValue": "Técnico Universitario en Programación — UTN",
+      "about.factTeaching": "Docencia",
+      "about.factTeachingValue": "Programación y Sistemas — UTN",
+      "about.factFocus": "Foco principal",
+      "about.factLanguages": "Idiomas",
+      "about.factLanguagesValue": "Español (nativo) · Inglés (intermedio)",
+
+      "exp.kicker": "Experiencia",
+      "exp.title": "En qué vengo trabajando",
+      "exp.job1.role": "Desarrollo de software independiente",
+      "exp.job1.org": "Productos propios",
+      "exp.job1.period": "2026 — Actualidad",
+      "exp.job1.summary": "Diseño, construyo y despliego mis propios productos web, desde los requisitos hasta producción, cubriendo ambos lados del stack.",
+      "exp.job1.b1": "Convierto ideas de producto en funcionalidades definidas, modelos de datos y etapas de entrega.",
+      "exp.job1.b2": "Desarrollo APIs REST con DTOs, validación de entrada y manejo estructurado de errores.",
+      "exp.job1.b3": "Implemento autenticación y autorización basada en roles.",
+      "exp.job1.b4": "Modelo esquemas relacionales y trabajo con PostgreSQL.",
+      "exp.job1.b5": "Cubro los flujos críticos con suites de pruebas unitarias y de integración.",
+      "exp.job1.b6": "Despliego frontend, backend y base de datos en plataformas cloud administradas.",
+      "exp.job1.b7": "Documento APIs y decisiones técnicas, y trabajo a diario con Git y GitHub.",
+      "exp.job2.role": "Docente universitario de Programación y Sistemas",
+      "exp.job2.org": "Universidad Tecnológica Nacional — Mar del Plata, Argentina",
+      "exp.job2.summary": "Doy clases de programación y sistemas operativos, cubriendo tanto la teoría como la práctica.",
+      "exp.job2.b1": "Dictado y acompañamiento académico en Programación en C, Arquitectura y Sistemas Operativos.",
+      "exp.job2.b2": "Enseñanza de procesos, hilos, concurrencia, semáforos y planificación.",
+      "exp.job2.b3": "Preparación de materiales, ejercicios, evaluaciones y tutorías.",
+      "exp.job2.b4": "Explicación de conceptos técnicos y acompañamiento de proyectos académicos.",
+      "exp.job3.role": "Tutor de programación freelance",
+      "exp.job3.org": "Instructor independiente",
+      "exp.job3.period": "2023 — Actualidad",
+      "exp.job3.b1": "Clases individuales de programación y preparación para exámenes.",
+      "exp.job3.b2": "Orientación en resolución de problemas y proyectos académicos.",
+
+      "edu.title": "Educación y certificaciones",
+      "edu.degree": "Tecnicatura Universitaria en Programación",
+      "edu.degreeDate": "Marzo de 2023",
+      "edu.course": "Curso de Spring Boot",
+      "edu.courseDate": "Marzo de 2025",
+
+      "projects.kicker": "Proyectos",
+      "projects.title": "Trabajos destacados",
+      "projects.lead": "Productos que diseñé y construí. Cada uno indica su estado real: en producción o todavía en desarrollo.",
+      "projects.status.live": "En producción",
+      "projects.status.dev": "En desarrollo",
+      "projects.featuresLabel": "Funcionalidades principales",
+      "projects.scopeLabel": "Alcance actual",
+      "projects.builtLabel": "Desarrollado hasta ahora",
+      "projects.roleLabel": "Mi participación y decisiones técnicas",
+      "projects.techLabel": "Tecnologías utilizadas",
+      "projects.visitSite": "Visitar sitio",
+      "projects.viewCode": "Ver código",
+      "projects.alsoTitle": "También puede interesarte",
+
+      "projects.de.type": "Plataforma web full stack · Desplegada",
+      "projects.de.period": "Marzo 2026 — Actualidad",
+      "projects.de.problem": "Encontrar actividades deportivas en una ciudad suele implicar rastrear páginas de redes sociales dispersas. DondeEntreno reúne el descubrimiento, la publicación y la administración de actividades deportivas en un solo lugar, organizado por ciudad.",
+      "projects.de.f1": "Descubrir, publicar y administrar actividades deportivas por ciudad.",
+      "projects.de.f2": "Permisos diferenciados para usuarios, publicadores y administradores.",
+      "projects.de.f3": "Flujo completo de solicitud, revisión, aprobación y publicación.",
+      "projects.de.f4": "Más de 200 pruebas automatizadas que cubren los flujos críticos.",
+      "projects.de.role": "Construí y desplegué el producto completo: una API REST en Spring Boot sobre PostgreSQL con autenticación JWT y permisos por roles, y el frontend en React/Next.js con TypeScript. Cada capa se despliega por separado: frontend en Vercel, backend en Render y base de datos en Supabase.",
+      "projects.de.visitAria": "Visitar sitio — DondeEntreno",
+      "projects.de.codeAria": "Ver código — DondeEntreno",
+      "projects.hd.codeAria": "Ver código — HelpDesk AI",
+      "projects.oc.codeAria": "Ver código — OficiosCerca",
+      "projects.portfolio.codeAria": "Ver código — este portfolio",
+
+      "projects.hd.type": "Plataforma de gestión de tickets · Proyecto independiente",
+      "projects.hd.period": "Mayo 2026 — Actualidad",
+      "projects.hd.problem": "Los equipos de soporte necesitan que los tickets se deriven, se sigan y se respondan sin perder contexto. HelpDesk AI es una plataforma de gestión de tickets construida sobre una arquitectura modular, donde la IA asiste a quienes atienden la cola en lugar de reemplazarlos.",
+      "projects.hd.f1": "Gestión de tickets con autenticación JWT y acceso por roles.",
+      "projects.hd.f2": "Arquitectura modular con una capa BFF/API gateway.",
+      "projects.hd.f3": "APIs REST documentadas con Swagger/OpenAPI.",
+      "projects.hd.f4": "Docker, Redis y RabbitMQ para caché, mensajería y procesamiento asíncrono.",
+      "projects.hd.f5": "Trazabilidad de logs y observabilidad para acompañar el escalado.",
+      "projects.hd.f6": "IA, mediante el asistente Helpi, para resumir y clasificar tickets y sugerir respuestas, siempre con validación humana.",
+      "projects.hd.role": "Lo estoy diseñando y construyendo por mi cuenta, con Node.js, NestJS, React/Next.js, TypeScript y PostgreSQL. La arquitectura es modular y orientada a mensajes, de modo que el trabajo lento corre de forma asíncrona en vez de bloquear una petición, y toda sugerencia generada por IA queda bajo revisión humana y cubierta por pruebas automatizadas.",
+      "projects.hd.note": "Todavía sin despliegue público: el repositorio es el mejor lugar para ver el estado actual.",
+
+      "projects.oc.type": "Marketplace de servicios locales · Proyecto independiente",
+      "projects.oc.period": "Junio 2026 — Actualidad",
+      "projects.oc.problem": "Un marketplace local que conecta clientes con profesionales de oficios cercanos. Como maneja datos de contacto personales y solicitudes de trabajo, la mayor parte del esfuerzo fue resolver bien los permisos y la privacidad de los datos.",
+      "projects.oc.f1": "Marketplace que conecta clientes con profesionales de oficios.",
+      "projects.oc.f2": "Autenticación por roles con validación de esquemas mediante Zod.",
+      "projects.oc.f3": "Controles contra IDOR y reglas de privacidad sobre los datos personales.",
+      "projects.oc.f4": "Transacciones en base de datos e idempotencia para reintentos seguros.",
+      "projects.oc.f5": "Una suite de 122 pruebas automatizadas, incluyendo integración con una instancia real de PostgreSQL.",
+      "projects.oc.role": "Lo estoy construyendo con Next.js, TypeScript, Prisma y PostgreSQL. La suite de pruebas valida de forma exhaustiva permisos y transiciones de estado, porque en un marketplace un error de autorización expone los datos de un usuario a otro: ese riesgo guió la mayoría de las decisiones de diseño.",
+
+      "projects.portfolio.title": "Este portfolio",
+      "projects.portfolio.desc": "Sitio estático construido sin framework ni proceso de build: HTML semántico, CSS moderno, JavaScript modular, interfaz bilingüe, temas claro y oscuro y un layout responsive accesible. Publicado con GitHub Pages.",
+      "projects.hotel.title": "Aplicación de gestión hotelera",
+      "projects.hotel.desc": "Proyecto académico de la carrera: un sistema en Java para gestionar habitaciones, reservas y el check-in y check-out de huéspedes, usado para practicar diseño orientado a objetos. Se mantiene aquí como trabajo académico: no tiene repositorio público ni demo.",
+      "projects.hotel.note": "Trabajo académico · Sin código público ni demo",
+
+      "skills.kicker": "Tecnologías",
+      "skills.title": "Tecnologías y prácticas",
+      "skills.backend": "Backend",
+      "skills.frontend": "Frontend",
+      "skills.data": "Bases de datos y mensajería",
+      "skills.architecture": "Arquitectura y seguridad",
+      "skills.testing": "Testing y calidad",
+      "skills.infra": "Infraestructura y herramientas",
+      "skills.responsive": "Diseño responsive",
+      "skills.authn": "Autenticación",
+      "skills.rbac": "Autorización por roles",
+      "skills.async": "Comunicación asíncrona",
+      "skills.unitTesting": "Pruebas unitarias",
+      "skills.integrationTesting": "Pruebas de integración",
+      "skills.ai.title": "Desarrollo asistido por IA",
+      "skills.ai.p1": "Las herramientas de IA forman parte de mi flujo de trabajo. Las uso para acelerar el análisis, la refactorización y la resolución de errores, y también para explorar alternativas, generar borradores de implementación, revisar código, detectar riesgos, escribir documentación y proponer tests.",
+      "skills.ai.p2": "Yo defino los requisitos, tomo las decisiones de diseño, reviso cada cambio, valido los resultados, ejecuto las pruebas y corrijo lo que falla. La responsabilidad técnica sobre la solución sigue siendo mía.",
+
+      "approach.kicker": "Método",
+      "approach.title": "Cómo trabajo",
+      "approach.a1.t": "Entender el problema",
+      "approach.a1.d": "Antes de escribir código me aseguro de tener claro qué debe hacer el producto y para quién.",
+      "approach.a2.t": "Dividir el trabajo en etapas",
+      "approach.a2.d": "Las funcionalidades grandes se dividen en pasos que se puedan terminar, probar y revisar por separado.",
+      "approach.a3.t": "Diseñar antes de implementar",
+      "approach.a3.d": "El modelo de datos y los contratos de la API van primero, para que la implementación tenga una guía.",
+      "approach.a4.t": "Seguridad y privacidad de los datos",
+      "approach.a4.d": "Las reglas de acceso y la protección de los datos personales son parte del diseño, no algo agregado después.",
+      "approach.a5.t": "Probar y revisar",
+      "approach.a5.d": "Los tests automatizados cubren los flujos críticos, y reviso cada cambio antes de publicarlo.",
+      "approach.a6.t": "Documentar e iterar",
+      "approach.a6.d": "Las decisiones y las APIs quedan escritas, y se mejoran a medida que el producto crece.",
+
+      "resume.title": "Currículum",
+      "resume.lead": "Un resumen de una página con mi experiencia, proyectos, formación y habilidades técnicas.",
+      "resume.view": "Ver CV",
+      "resume.download": "Descargar PDF",
+
+      "contact.kicker": "Contacto",
+      "contact.title": "Hablemos",
+      "contact.lead": "Disponible para roles backend y full stack. La forma más rápida de contactarme es por correo o LinkedIn.",
+      "contact.email": "Correo",
+      "contact.sendEmail": "Enviar correo",
+      "contact.copy": "Copiar",
+      "contact.copied": "Correo copiado al portapapeles.",
+      "contact.copyFailed": "No se pudo copiar automáticamente: seleccioná la dirección manualmente.",
+      "contact.connect": "Conectar",
+      "contact.seeRepos": "Ver repositorios",
+
+      "footer.rights": "Todos los derechos reservados.",
+      "footer.built": "Construido con HTML, CSS y JavaScript. Publicado en GitHub Pages."
     }
-];
+  };
 
+  var SUPPORTED = ["en", "es"];
+  var DEFAULT_LANG = "en";
+  var root = document.documentElement;
 
-// --- Lógica Principal que depende del DOM ---
-document.addEventListener('DOMContentLoaded', () => {
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+  }
 
-    // --- Lógica para Copiar Email al Portapapeles en la Tarjeta de Contacto ---
-        const emailCardButton = document.getElementById('email-me-card'); // El ID que le dimos al <a>
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
 
-        if (emailCardButton) {
-            const emailParagraph = emailCardButton.querySelector('p[data-email]');
-            const emailToCopy = emailParagraph ? emailParagraph.dataset.email : null;
-            const notificationElement = emailCardButton.querySelector('.copy-notification');
+  /* ------------------------------------------------------------------
+     Internationalisation
+     ------------------------------------------------------------------ */
+  var currentLang = DEFAULT_LANG;
 
-            if (emailToCopy && notificationElement) { // Solo proceder si tenemos el email y el elemento de notificación
-                emailCardButton.addEventListener('click', (event) => {
-                    event.preventDefault(); // Prevenir la acción por defecto del enlace '#'
+  function t(key) {
+    var dict = I18N[currentLang] || I18N[DEFAULT_LANG];
+    return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : null;
+  }
 
-                    if (!navigator.clipboard) {
-                        // Fallback para navegadores muy antiguos o si la API no está disponible (ej. en HTTP no seguro)
-                        console.error('Clipboard API not available or page is not secure (HTTPS).');
-                        // Podrías mostrar un mensaje de error más amigable al usuario aquí si quieres
-                        notificationElement.textContent = 'Cannot copy automatically.';
-                        notificationElement.style.color = '#ff6b6b'; // Color de error
-                        notificationElement.style.display = 'inline'; // o 'block'
-                        notificationElement.style.opacity = '1';
-                        setTimeout(() => {
-                            notificationElement.style.opacity = '0';
-                            setTimeout(() => {
-                                notificationElement.style.display = 'none';
-                                notificationElement.style.color = 'var(--color-accent)'; // Restaurar color
-                            }, 300); // Coincidir con la duración de la transición de opacidad del CSS
-                        }, 3000);
-                        return;
-                    }
+  function applyLanguage(lang) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
+    currentLang = lang;
+    root.setAttribute("lang", lang);
 
-                    navigator.clipboard.writeText(emailToCopy).then(() => {
-                        // Éxito al copiar
-                        notificationElement.textContent = 'Email copied!';
-                        notificationElement.style.color = 'var(--color-accent)'; // Asegurar color de éxito
-                        notificationElement.style.display = 'inline'; // O 'block', según tu CSS
-
-                        // Forzar reflow para que la transición de opacidad funcione al cambiar display
-                        // void notificationElement.offsetWidth; // Descomentar si la opacidad no transiciona bien
-
-                        notificationElement.style.opacity = '1'; // Hacer visible con transición
-
-                        // Ocultar la notificación después de unos segundos
-                        setTimeout(() => {
-                            notificationElement.style.opacity = '0'; // Iniciar fundido de salida
-                            // Esperar a que termine la transición de opacidad antes de display:none
-                            setTimeout(() => {
-                               if (notificationElement.style.opacity === '0') { // Doble check por si acaso
-                                   notificationElement.style.display = 'none';
-                               }
-                            }, 300); // Debe ser igual o un poco mayor que la duración de la transición de opacidad
-                        }, 2000); // Mostrar por 2 segundos
-
-                    }).catch(err => {
-                        // Error al copiar
-                        console.error('Error al intentar copiar el email: ', err);
-                        notificationElement.textContent = 'Failed to copy!';
-                        notificationElement.style.color = '#ff6b6b'; // Un color de error
-                        notificationElement.style.display = 'inline'; // O 'block'
-                        notificationElement.style.opacity = '1';
-
-                        setTimeout(() => {
-                            notificationElement.style.opacity = '0';
-                             setTimeout(() => {
-                               if (notificationElement.style.opacity === '0') {
-                                   notificationElement.style.display = 'none';
-                                   notificationElement.style.color = 'var(--color-accent)'; // Restaurar color por defecto
-                               }
-                            }, 300);
-                        }, 3000); // Mostrar error por 3 segundos
-                    });
-                });
-            } else {
-                if (!emailToCopy) console.error("No se pudo encontrar el email para copiar en data-email.");
-                if (!notificationElement) console.error("Elemento .copy-notification no encontrado dentro de #email-me-card.");
-            }
-        } else {
-            console.warn("Elemento #email-me-card no encontrado para la funcionalidad de copiar email.");
-        }
-
-    // --- Lógica para Efecto Máquina de Escribir (Typed.js) ---
-    const heroSubtitleElement = document.getElementById('hero-subtitle');
-    if (heroSubtitleElement) {
-        const typedOptions = {
-            strings: [
-                "Full Stack Developer",
-                "Passionate Programming Student",
-                "Tech Educator at UTN",
-                "Building Digital Solutions",
-                "Always Learning & Coding"
-            ],
-            typeSpeed: 50,
-            backSpeed: 30,
-            backDelay: 1500,
-            startDelay: 500,
-            loop: true,
-        };
-        new Typed('#hero-subtitle', typedOptions);
-    } else {
-        console.error("Elemento #hero-subtitle no encontrado para Typed.js");
-    }
-
-    // --- Lógica para Botón Volver Arriba ---
-    const backToTopButton = document.querySelector('#back-to-top-btn');
-    if (backToTopButton) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopButton.classList.add('show');
-            } else {
-                backToTopButton.classList.remove('show');
-            }
-        });
-        function smoothScrollTo(targetY, duration) {
-            const startY = window.scrollY;
-            const distance = targetY - startY;
-            let startTime = null;
-            function animationStep(currentTime) {
-                if (startTime === null) startTime = currentTime;
-                const timeElapsed = currentTime - startTime;
-                let progress = Math.min(timeElapsed / duration, 1);
-                let ease = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
-                window.scrollTo(0, startY + distance * ease);
-                if (timeElapsed < duration) {
-                    requestAnimationFrame(animationStep);
-                }
-            }
-            requestAnimationFrame(animationStep);
-        }
-        backToTopButton.addEventListener('click', (event) => {
-            event.preventDefault();
-            smoothScrollTo(0, 800);
-        });
-    } else {
-        console.error("Botón #back-to-top-btn no encontrado.");
-    }
-
-    // --- Lógica para Modo Claro / Modo Oscuro ---
-    const themeToggleButton = document.getElementById('theme-toggle');
-    const bodyElement = document.body;
-    const sunIcon = "fas fa-sun";
-    const moonIcon = "fas fa-moon";
-
-    if (themeToggleButton && bodyElement) {
-        const applyTheme = (theme) => {
-            if (theme === 'light') {
-                bodyElement.classList.add('light-mode');
-                themeToggleButton.innerHTML = `<i class="${moonIcon}"></i>`;
-                themeToggleButton.setAttribute('aria-label', 'Switch to dark mode');
-            } else {
-                bodyElement.classList.remove('light-mode');
-                themeToggleButton.innerHTML = `<i class="${sunIcon}"></i>`;
-                themeToggleButton.setAttribute('aria-label', 'Switch to light mode');
-            }
-        };
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            applyTheme(savedTheme);
-        } else {
-            applyTheme('dark'); // Default theme
-        }
-        themeToggleButton.addEventListener('click', () => {
-            let newTheme = bodyElement.classList.contains('light-mode') ? 'dark' : 'light';
-            applyTheme(newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-    } else {
-        console.error("Botón #theme-toggle o body no encontrado.");
-    }
-
-    // --- Lógica para Validación Avanzada del Formulario de Contacto ---
-    const contactForm = document.forms['contact']; // El formulario original
-    if (contactForm) { // Solo si el formulario original existe (por si lo ocultamos condicionalmente y no está en el DOM al inicio)
-        const nameInput = contactForm.elements['name'];
-        const emailInput = contactForm.elements['email'];
-        const messageInput = contactForm.elements['message'];
-        const nameError = document.getElementById('name-error');
-        const emailError = document.getElementById('email-error');
-        const messageError = document.getElementById('message-error');
-
-        const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        const setFieldError = (field, errorElement, message) => {
-            if (errorElement) {
-                 errorElement.textContent = message || '';
-            }
-            if (field) {
-                if (message) {
-                    field.classList.add('input-error');
-                } else {
-                    field.classList.remove('input-error');
-                }
-            }
-        };
-
-        const validateForm = () => {
-            let isValid = true;
-            if (!nameInput || !nameInput.value.trim()) {
-                setFieldError(nameInput, nameError, 'Please enter your name.');
-                isValid = false;
-            } else {
-                setFieldError(nameInput, nameError, '');
-            }
-            if (!emailInput || !emailInput.value.trim()) {
-                setFieldError(emailInput, emailError, 'Please enter your email.');
-                isValid = false;
-            } else if (!isValidEmail(emailInput.value.trim())) {
-                setFieldError(emailInput, emailError, 'Please enter a valid email.');
-                isValid = false;
-            } else {
-                setFieldError(emailInput, emailError, '');
-            }
-            if (!messageInput || !messageInput.value.trim()) {
-                setFieldError(messageInput, messageError, 'Please write a message.');
-                isValid = false;
-            } else {
-                setFieldError(messageInput, messageError, '');
-            }
-            return isValid;
-        };
-        contactForm.addEventListener('submit', (event) => {
-            setFieldError(nameInput, nameError, '');
-            setFieldError(emailInput, emailError, '');
-            setFieldError(messageInput, messageError, '');
-            if (!validateForm()) {
-                event.preventDefault();
-                console.log('Form invalid. Submission stopped.');
-            } else {
-                console.log('Form valid. Submitting to Netlify...');
-            }
-        });
-    } else {
-        // No mostramos error si el formulario es opcional y no está presente inicialmente
-        // console.warn("Form 'contact' no encontrado para validación avanzada, pero puede ser intencional.");
-    }
-
-    // --- Lógica para la Modal de Proyectos ---
-    const modalOverlay = document.getElementById('project-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalImageContainer = document.getElementById('modal-image-container');
-    const modalDescription = document.getElementById('modal-description');
-    const modalTechList = document.getElementById('modal-tech-list');
-    const modalGithubLink = document.getElementById('modal-github-link');
-    const modalDemoLink = document.getElementById('modal-demo-link');
-    const modalCloseBtn = document.querySelector('.modal-close-btn');
-    const moreDetailsButtons = document.querySelectorAll('.btn-details');
-
-    function openModal(projectId) {
-        const project = projectsData.find(p => p.id === projectId);
-        if (!project) {
-            console.error("Project not found with ID:", projectId);
-            return;
-        }
-        if(modalTitle) modalTitle.textContent = project.title;
-        if(modalImageContainer) {
-            if (project.image && project.image.trim() !== "") {
-                modalImageContainer.innerHTML = `<img src="${project.image}" alt="Image of ${project.title}">`;
-                modalImageContainer.style.display = 'block';
-            } else {
-                modalImageContainer.innerHTML = '';
-                modalImageContainer.style.display = 'none';
-            }
-        }
-        if(modalDescription) modalDescription.innerHTML = project.description;
-        if(modalTechList) {
-            modalTechList.innerHTML = '';
-            project.technologies.forEach(tech => {
-                const li = document.createElement('li');
-                li.textContent = tech;
-                modalTechList.appendChild(li);
-            });
-        }
-        if(modalGithubLink){
-            if (project.githubLinkText) { // Priorizar LinkText
-                modalGithubLink.style.display = 'inline-block';
-                modalGithubLink.textContent = project.githubLinkText;
-                modalGithubLink.href = (project.githubLink && project.githubLink !== "#" && project.githubLink.trim() !== "") ? project.githubLink : "#";
-                if (modalGithubLink.href === "#") modalGithubLink.classList.add('btn-disabled-visual'); else modalGithubLink.classList.remove('btn-disabled-visual');
-            } else if (project.githubLink && project.githubLink !== "#" && project.githubLink.trim() !== "") {
-                modalGithubLink.href = project.githubLink;
-                modalGithubLink.style.display = 'inline-block';
-                modalGithubLink.textContent = 'View Code (GitHub)';
-                modalGithubLink.classList.remove('btn-disabled-visual');
-            } else {
-                modalGithubLink.style.display = 'none';
-            }
-        }
-        if(modalDemoLink){
-            if (project.demoLinkText) { // Priorizar LinkText
-                modalDemoLink.style.display = 'inline-block';
-                modalDemoLink.textContent = project.demoLinkText;
-                modalDemoLink.href = (project.demoLink && project.demoLink !== "#" && project.demoLink.trim() !== "") ? project.demoLink : "#";
-                if (modalDemoLink.href === "#") modalDemoLink.classList.add('btn-disabled-visual'); else modalDemoLink.classList.remove('btn-disabled-visual');
-            } else if (project.demoLink && project.demoLink !== "#" && project.demoLink.trim() !== "") {
-                modalDemoLink.href = project.demoLink;
-                modalDemoLink.style.display = 'inline-block';
-                modalDemoLink.textContent = 'View Demo';
-                modalDemoLink.classList.remove('btn-disabled-visual');
-            } else {
-                modalDemoLink.style.display = 'none';
-            }
-        }
-        if (modalOverlay) {
-            modalOverlay.classList.add('active');
-            modalOverlay.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('modal-active');
-        }
-    }
-
-    function closeModal() {
-        if (modalOverlay) {
-            modalOverlay.classList.remove('active');
-            modalOverlay.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('modal-active');
-        }
-    }
-
-    if (moreDetailsButtons.length > 0 && typeof projectsData !== 'undefined' && projectsData) {
-        moreDetailsButtons.forEach(button => {
-            button.addEventListener('click', function(event) {
-                event.preventDefault();
-                const projectId = this.dataset.projectId;
-                openModal(projectId);
-            });
-        });
-    }
-
-    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
-    if (modalOverlay) {
-        modalOverlay.addEventListener('click', function(event) {
-            if (event.target === modalOverlay) {
-                closeModal();
-            }
-        });
-    }
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
-            closeModal();
-        }
+    // Text nodes
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n"));
+      if (value !== null) el.textContent = value;
     });
 
-    // --- Lógica para Desplegar/Colapsar Biografía en "About Me" ---
-    const toggleBioBtn = document.getElementById('toggle-bio-btn');
-    const moreBioContent = document.getElementById('more-bio-content');
+    // Attributes: any data-i18n-<attr> pair, e.g. data-i18n-aria-label
+    document.querySelectorAll("*").forEach(function (el) {
+      if (!el.dataset) return;
+      for (var i = 0; i < el.attributes.length; i++) {
+        var name = el.attributes[i].name;
+        if (name.indexOf("data-i18n-") !== 0) continue;
+        var target = name.slice("data-i18n-".length);
+        var value = t(el.attributes[i].value);
+        if (value !== null) el.setAttribute(target, value);
+      }
+    });
 
-    if (toggleBioBtn && moreBioContent) {
-        toggleBioBtn.addEventListener('click', () => {
-            const isExpanded = toggleBioBtn.getAttribute('aria-expanded') === 'true';
+    var title = t("doc.title");
+    if (title) document.title = title;
 
-            toggleBioBtn.setAttribute('aria-expanded', !isExpanded);
-            moreBioContent.classList.toggle('visible');
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
 
-            if (!isExpanded) {
-                moreBioContent.style.display = 'block';
-                toggleBioBtn.innerHTML = 'Read Less <i class="fas fa-chevron-up"></i>';
-                toggleBioBtn.classList.add('expanded');
-            } else {
-                toggleBioBtn.innerHTML = 'Read More <i class="fas fa-chevron-down"></i>';
-                toggleBioBtn.classList.remove('expanded');
-                // Opcional: Ocultar con display:none después de la transición
-                // setTimeout(() => { if (!moreBioContent.classList.contains('visible')) moreBioContent.style.display = 'none'; }, 500);
-            }
-        });
+    // Controls whose label depends on current state, not just language.
+    syncThemeLabel();
+    syncMenuLabel();
+  }
+
+  function initLanguage() {
+    var stored = read("lang");
+    var initial = SUPPORTED.indexOf(stored) !== -1 ? stored : DEFAULT_LANG;
+    applyLanguage(initial);
+
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var lang = btn.dataset.lang;
+        if (lang === currentLang) return;
+        applyLanguage(lang);
+        store("lang", lang);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Theme
+     ------------------------------------------------------------------ */
+  var themeToggle = document.getElementById("theme-toggle");
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function syncThemeLabel() {
+    if (!themeToggle) return;
+    var next = currentTheme() === "light" ? "a11y.themeToDark" : "a11y.themeToLight";
+    var label = t(next);
+    if (label) themeToggle.setAttribute("aria-label", label);
+  }
+
+  function initTheme() {
+    if (!themeToggle) return;
+
+    themeToggle.addEventListener("click", function () {
+      var next = currentTheme() === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      store("theme", next);
+      syncThemeLabel();
+    });
+
+    // Follow the OS only while the visitor hasn't chosen explicitly.
+    var query = window.matchMedia("(prefers-color-scheme: light)");
+    var onChange = function (event) {
+      if (read("theme")) return;
+      root.setAttribute("data-theme", event.matches ? "light" : "dark");
+      syncThemeLabel();
+    };
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", onChange);
+    } else if (typeof query.addListener === "function") {
+      query.addListener(onChange);
     }
 
-    // --- Lógica para Mostrar/Ocultar Formulario de Contacto ---
-    const showContactFormBtn = document.getElementById('show-contact-form-btn');
-    const contactFormContainer = document.getElementById('contact-form'); // El form tiene el ID ahora
+    syncThemeLabel();
+  }
 
-    if (showContactFormBtn && contactFormContainer) {
-        showContactFormBtn.addEventListener('click', () => {
-            const isVisible = contactFormContainer.classList.toggle('visible');
+  /* ------------------------------------------------------------------
+     Mobile navigation
+     ------------------------------------------------------------------ */
+  var menuToggle = document.getElementById("menu-toggle");
+  var siteNav = document.getElementById("site-nav");
 
-            if (isVisible) {
-                // contactFormContainer.style.display = 'block'; // El CSS con .visible se encarga del display
-                showContactFormBtn.textContent = 'Hide Contact Form';
-                showContactFormBtn.setAttribute('aria-expanded', 'true');
-                contactFormContainer.setAttribute('aria-hidden', 'false');
-            } else {
-                showContactFormBtn.textContent = 'Show Contact Form';
-                showContactFormBtn.setAttribute('aria-expanded', 'false');
-                contactFormContainer.setAttribute('aria-hidden', 'true');
-                // La transición de max-height a 0 en la clase .hidden-form (que se quita/pone con .visible) lo oculta
-            }
-        });
+  function menuIsOpen() {
+    return !!menuToggle && menuToggle.getAttribute("aria-expanded") === "true";
+  }
+
+  function syncMenuLabel() {
+    if (!menuToggle) return;
+    var label = t(menuIsOpen() ? "a11y.menuClose" : "a11y.menuOpen");
+    if (label) menuToggle.setAttribute("aria-label", label);
+  }
+
+  function setMenu(open) {
+    if (!menuToggle || !siteNav) return;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    siteNav.classList.toggle("is-open", open);
+    syncMenuLabel();
+  }
+
+  function initMenu() {
+    if (!menuToggle || !siteNav) return;
+
+    menuToggle.addEventListener("click", function () {
+      setMenu(!menuIsOpen());
+    });
+
+    // Close after choosing a destination.
+    siteNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuIsOpen()) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    // Click outside the header closes it.
+    document.addEventListener("click", function (event) {
+      if (!menuIsOpen()) return;
+      if (event.target.closest(".site-header")) return;
+      setMenu(false);
+    });
+
+    // Leaving the mobile breakpoint resets the panel.
+    var wide = window.matchMedia("(min-width: 900px)");
+    var onWide = function (event) { if (event.matches) setMenu(false); };
+    if (typeof wide.addEventListener === "function") {
+      wide.addEventListener("change", onWide);
+    } else if (typeof wide.addListener === "function") {
+      wide.addListener(onWide);
     }
 
-}); // Fin del addEventListener DOMContentLoaded principal
+    syncMenuLabel();
+  }
+
+  /* ------------------------------------------------------------------
+     Active section highlighting + sticky header state
+     ------------------------------------------------------------------ */
+  function initScrollSpy() {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+    if (!links.length || !("IntersectionObserver" in window)) return;
+
+    var byId = {};
+    var sections = [];
+
+    links.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var section = document.getElementById(id);
+      if (!section) return;
+      byId[id] = link;
+      sections.push(section);
+    });
+
+    if (!sections.length) return;
+
+    var visible = {};
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visible[entry.target.id] = entry.isIntersecting;
+      });
+
+      var activeId = null;
+      for (var i = 0; i < sections.length; i++) {
+        if (visible[sections[i].id]) { activeId = sections[i].id; break; }
+      }
+
+      links.forEach(function (link) {
+        var isActive = activeId !== null && link === byId[activeId];
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+
+    sections.forEach(function (section) { observer.observe(section); });
+  }
+
+  function initHeaderState() {
+    var header = document.getElementById("site-header");
+    var backToTop = document.getElementById("back-to-top");
+    if (!header && !backToTop) return;
+
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || window.pageYOffset;
+      if (header) header.classList.toggle("is-stuck", y > 8);
+      if (backToTop) backToTop.classList.toggle("is-visible", y > 500);
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+
+    update();
+  }
+
+  /* ------------------------------------------------------------------
+     Reveal on scroll
+     ------------------------------------------------------------------ */
+  function initReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries, self) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        self.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+    items.forEach(function (el) { observer.observe(el); });
+
+    // Safety net: this animation is decorative, so it must never be the reason
+    // a section stays invisible. If the observer hasn't reported by now (an
+    // environment where it doesn't fire, a restored scroll position, a stalled
+    // frame), reveal whatever is left and stop observing.
+    window.setTimeout(function () {
+      items.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      });
+    }, 1200);
+  }
+
+  /* ------------------------------------------------------------------
+     Copy email
+     ------------------------------------------------------------------ */
+  function initCopyEmail() {
+    var button = document.getElementById("copy-email");
+    var status = document.getElementById("copy-status");
+    if (!button) return;
+
+    var email = button.dataset.email;
+    var resetTimer = null;
+
+    // `ok` must reflect what actually happened: a failed copy never shows the
+    // success checkmark or the success colour.
+    function report(ok) {
+      if (status) {
+        status.textContent = t(ok ? "contact.copied" : "contact.copyFailed") || "";
+        status.classList.toggle("is-error", !ok);
+      }
+      button.classList.toggle("is-copied", ok);
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        if (status) {
+          status.textContent = "";
+          status.classList.remove("is-error");
+        }
+        button.classList.remove("is-copied");
+      }, 2500);
+    }
+
+    function fallbackCopy(text) {
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "absolute";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(field);
+      return ok;
+    }
+
+    button.addEventListener("click", function () {
+      if (!email) return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () {
+          report(true);
+        }).catch(function () {
+          report(fallbackCopy(email));
+        });
+      } else {
+        report(fallbackCopy(email));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Footer year
+     ------------------------------------------------------------------ */
+  function initYear() {
+    var el = document.getElementById("year");
+    if (el) el.textContent = String(new Date().getFullYear());
+  }
+
+  /* ------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------ */
+  function init() {
+    initLanguage();
+    initTheme();
+    initMenu();
+    initScrollSpy();
+    initHeaderState();
+    initReveal();
+    initCopyEmail();
+    initYear();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
