@@ -51,7 +51,8 @@ No frameworks, bundlers, package manager or dependencies are used.
 ├── css/
 │   └── style.css                  Design tokens, layout, components, responsive rules
 ├── documents/
-│   └── Agustin-Martinez-CV.pdf    Downloadable resume
+│   ├── Agustin-Martinez-CV.pdf    Resume in English
+│   └── Agustin-Martinez-CV-ES.pdf Resume in Spanish
 ├── images/
 │   ├── agustin-martinez.jpg       Portrait (640×640)
 │   ├── apple-touch-icon.png       180×180 home-screen icon
