@@ -215,7 +215,7 @@
       <div class="about-grid">
         <div class="prose">
           <p data-i18n="about.p1">I'm a backend and full stack developer based in Mar del Plata, Argentina. I build and deploy web applications end to end. I studied Programming at Universidad Tecnológica Nacional (UTN), where I also taught Programming and Operating Systems.</p>
-          <p data-i18n="about.p2">I built LEXEL, a retail management platform used every day by a phone parts business with two stores, with Next.js, TypeScript and PostgreSQL and a built-in AI assistant. I also built DondeEntreno, a platform running in production with Java and Spring Boot and more than 200 automated tests, and I'm currently building HelpDesk AI with Node.js, NestJS and RabbitMQ.</p>
+          <p data-i18n="about.p2">I built LEXEL, a retail management platform used every day by a phone parts business with two stores, with Next.js, TypeScript and PostgreSQL and a built-in AI assistant. I also built DondeEntreno, a platform running in production with Java and Spring Boot and more than 800 automated tests, and I'm currently building HelpDesk AI with Node.js, NestJS and RabbitMQ.</p>
           <p data-i18n="about.p3">
             Teaching shaped how I work: I break complex problems into clear steps, document the
             decisions behind them and explain technical trade-offs so a team can follow the
@@ -466,53 +466,52 @@
 
         <!-- HelpDesk AI -->
         <article class="project-card">
-          <div class="project-visual" aria-hidden="true">
-            <span class="project-monogram">HD</span>
+          <div class="project-visual project-visual-shots">
+            <img src="images/helpdesk-ai-portada.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.hd.shot1" alt="HelpDesk AI home page: a yellow page with three ways into the demo and paper notes taped below">
+            <img src="images/helpdesk-ai-hoy.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.hd.shot2" alt="HelpDesk AI daily screen: requests that still need a decision">
           </div>
           <div class="project-body">
             <div class="project-head">
               <h3>HelpDesk AI</h3>
               <span class="badge badge-dev" data-i18n="projects.status.dev">In development</span>
             </div>
-            <p class="project-type" data-i18n="projects.hd.type">Ticket management platform · Independent project</p>
+            <p class="project-type" data-i18n="projects.hd.type">Help desk for shops with several branches · Independent project</p>
             <p class="project-period" data-i18n="projects.hd.period">July 2026 — Present</p>
 
-            <p class="project-problem" data-i18n="projects.hd.problem">
-              Support teams need tickets routed, tracked and answered without losing context.
-              HelpDesk AI is a ticket management platform built around a modular architecture,
-              with AI assisting the people who handle the queue rather than replacing them.
-            </p>
+            <p class="project-problem" data-i18n="projects.hd.problem">In a shop with several branches, problems get reported on paper notes, in calls and in lost messages. HelpDesk AI puts each one in one place: where it happens, who has it and how it ends.</p>
 
-            <h4 class="project-sub" data-i18n="projects.scopeLabel">Scope so far</h4>
+            <h4 class="project-sub" data-i18n="projects.featuresLabel">Key features</h4>
             <ul class="bullets">
-              <li data-i18n="projects.hd.f1">Ticket management with JWT authentication and role-based access.</li>
-              <li data-i18n="projects.hd.f2">Modular architecture with a BFF/API gateway layer.</li>
-              <li data-i18n="projects.hd.f3">REST APIs documented with Swagger/OpenAPI.</li>
-              <li data-i18n="projects.hd.f4">Docker, Redis and RabbitMQ for caching, messaging and asynchronous processing.</li>
-              <li data-i18n="projects.hd.f5">Log traceability and observability to support scaling.</li>
-              <li data-i18n="projects.hd.f6">AI, via the Helpi assistant, to summarise and classify tickets and suggest replies — always with human validation.</li>
+              <li data-i18n="projects.hd.f1">A demo that opens in the browser, with no sign-up: be the owner, support or the till.</li>
+              <li data-i18n="projects.hd.f2">A daily screen with what needs a decision, what has had no news for a day and who has what.</li>
+              <li data-i18n="projects.hd.f3">A notice when a similar request is already open.</li>
+              <li data-i18n="projects.hd.f4">Helpi, an AI helper that sums up a request, suggests its category and priority, and drafts a reply. A person applies each suggestion.</li>
+              <li data-i18n="projects.hd.f5">Ten NestJS applications: commands over HTTP, events through RabbitMQ, and a PostgreSQL database per service.</li>
+              <li data-i18n="projects.hd.f6">More than 1,400 automated tests, plus integration tests against real PostgreSQL and RabbitMQ.</li>
             </ul>
 
             <h4 class="project-sub" data-i18n="projects.roleLabel">My role &amp; technical decisions</h4>
-            <p data-i18n="projects.hd.role">
-              I'm designing and building it on my own, with Node.js, NestJS, React/Next.js,
-              TypeScript and PostgreSQL. The architecture is modular and message-driven so slow
-              work runs asynchronously instead of blocking a request, and every AI-generated
-              suggestion stays under human review and is covered by automated tests.
-            </p>
+            <p data-i18n="projects.hd.role">I'm designing and building it on my own. The AI provider sits behind an interface: tests run without a key, Google Gemini gives the real answers, and each answer is checked before it is saved. The full platform needs more memory than free hosting gives, so the demo runs the same interface with sample data in the browser. The repository explains each decision and what it costs.</p>
 
             <ul class="tech-list" data-i18n-aria-label="projects.techLabel" aria-label="Technologies used">
               <li>Node.js</li><li>NestJS</li><li>TypeScript</li><li>React</li><li>Next.js</li>
-              <li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>Redis</li><li>RabbitMQ</li>
-              <li>JWT</li><li>Swagger/OpenAPI</li>
+              <li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>RabbitMQ</li>
+              <li>JWT</li><li>Swagger/OpenAPI</li><li>Gemini API</li>
             </ul>
 
             <p class="project-note">
               <svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>
-              <span data-i18n="projects.hd.note">No public deployment yet — the repository is the best place to see the current state.</span>
+              <span data-i18n="projects.hd.note">The demo uses sample data and Helpi's answers there are written in advance. The full platform runs locally.</span>
             </p>
 
             <div class="project-links">
+              <a class="btn btn-primary btn-sm" href="https://helpdesk-ai-three.vercel.app" target="_blank" rel="noopener noreferrer"
+                 data-i18n-aria-label="projects.hd.demoAria" aria-label="Try the demo — HelpDesk AI">
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+                <span data-i18n="projects.tryDemo">Try the demo</span>
+              </a>
               <a class="btn btn-ghost btn-sm" href="https://github.com/AgustinMartinezSM/helpdesk-ai" target="_blank" rel="noopener noreferrer"
                  data-i18n-aria-label="projects.hd.codeAria" aria-label="View code — HelpDesk AI">
                 <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
