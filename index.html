@@ -406,8 +406,11 @@
 
         <!-- DondeEntreno -->
         <article class="project-card">
-          <div class="project-visual" aria-hidden="true">
-            <span class="project-monogram">DE</span>
+          <div class="project-visual project-visual-shots">
+            <img src="images/dondeentreno-inicio.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.de.shot1" alt="DondeEntreno home page: the Mar del Plata coast with a pin on each neighbourhood that has classes">
+            <img src="images/dondeentreno-explorar.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.de.shot2" alt="DondeEntreno search page: beach tents above the search box and filters">
           </div>
           <div class="project-body">
             <div class="project-head">
@@ -425,25 +428,26 @@
 
             <h4 class="project-sub" data-i18n="projects.featuresLabel">Key features</h4>
             <ul class="bullets">
-              <li data-i18n="projects.de.f1">Discover, publish and manage sports activities by city.</li>
-              <li data-i18n="projects.de.f2">Differentiated permissions for users, publishers and administrators.</li>
-              <li data-i18n="projects.de.f3">Complete request, review, approval and publication flow.</li>
-              <li data-i18n="projects.de.f4">More than 200 automated tests covering the critical flows.</li>
+              <li data-i18n="projects.de.f1">An illustrated map of the coast shows which neighbourhoods have classes in the morning, afternoon or evening.</li>
+              <li data-i18n="projects.de.f2">Separate permissions for users, publishers and administrators.</li>
+              <li data-i18n="projects.de.f3">New activities go through a request, review and approval flow before they are published.</li>
+              <li data-i18n="projects.de.f4">Dondi, an assistant that answers with the classes, times and prices in the catalog.</li>
+              <li data-i18n="projects.de.f5">More than 800 automated tests run on every push, including integration tests against a real PostgreSQL database.</li>
             </ul>
 
             <h4 class="project-sub" data-i18n="projects.roleLabel">My role &amp; technical decisions</h4>
-            <p data-i18n="projects.de.role">
-              I built and deployed the whole product: a REST API in Spring Boot over PostgreSQL
-              with JWT authentication and role-based permissions, and the React/Next.js frontend
-              in TypeScript. Each layer is deployed separately — frontend on Vercel, backend on
-              Render, database on Supabase.
-            </p>
+            <p data-i18n="projects.de.role">I built and deployed the whole product: a REST API in Spring Boot over PostgreSQL, with JWT authentication and role-based permissions, and a Next.js frontend in TypeScript. The API sleeps on its free hosting plan, so public pages are served from a cache that refreshes in the background and open without waiting for it. The repository explains each decision and what it costs.</p>
 
             <ul class="tech-list" data-i18n-aria-label="projects.techLabel" aria-label="Technologies used">
               <li>Java</li><li>Spring Boot</li><li>JPA/Hibernate</li><li>PostgreSQL</li>
               <li>React</li><li>Next.js</li><li>TypeScript</li><li>JWT</li>
               <li>Supabase</li><li>Render</li><li>Vercel</li><li>Git</li>
             </ul>
+
+            <p class="project-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>
+              <span data-i18n="projects.de.note">The clubs, classes and prices on the site are sample data.</span>
+            </p>
 
             <div class="project-links">
               <a class="btn btn-primary btn-sm" href="https://donde-entreno-web.vercel.app" target="_blank" rel="noopener noreferrer"

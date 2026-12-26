@@ -702,6 +702,29 @@ p { text-wrap: pretty; }
   opacity: 0.85;
 }
 
+/* Real screenshots instead of the monogram. */
+.project-visual-shots {
+  grid-template-columns: repeat(2, minmax(0, 150px));
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-4);
+  height: 236px;
+  padding: var(--space-5) var(--space-4) 0;
+  overflow: hidden;
+}
+
+.project-visual-shots img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.project-visual-shots img + img { margin-top: var(--space-5); }
+
 .project-body { padding: var(--space-6); }
 
 .project-head {
@@ -1119,6 +1142,15 @@ p { text-wrap: pretty; }
     border-right: 1px solid var(--border);
     min-height: 100%;
   }
+
+  .project-visual-shots {
+    grid-template-columns: 148px;
+    align-content: center;
+    height: auto;
+    padding: var(--space-5) 0;
+  }
+
+  .project-visual-shots img + img { margin-top: 0; }
 
   .project-body { padding: var(--space-7); }
 
