@@ -523,45 +523,51 @@
 
         <!-- OficiosCerca -->
         <article class="project-card">
-          <div class="project-visual" aria-hidden="true">
-            <span class="project-monogram">OC</span>
+          <div class="project-visual project-visual-shots">
+            <img src="images/oficioscerca-portada.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.oc.shot1" alt="OficiosCerca home page: a search box and a painted electrician sign on a green gate">
+            <img src="images/oficioscerca-comparar.webp" width="420" height="862" loading="lazy" decoding="async"
+                 data-i18n-alt="projects.oc.shot2" alt="OficiosCerca comparison: a tradesperson's sign with the price, date and what it includes">
           </div>
           <div class="project-body">
             <div class="project-head">
               <h3>OficiosCerca</h3>
               <span class="badge badge-dev" data-i18n="projects.status.dev">In development</span>
             </div>
-            <p class="project-type" data-i18n="projects.oc.type">Local services marketplace · Independent project</p>
+            <p class="project-type" data-i18n="projects.oc.type">Marketplace for local trades · Independent project</p>
             <p class="project-period" data-i18n="projects.oc.period">July 2026 — Present</p>
 
-            <p class="project-problem" data-i18n="projects.oc.problem">
-              A local marketplace connecting clients with nearby trade professionals. Because it
-              handles personal contact details and job requests, most of the work has gone into
-              getting permissions and data privacy right.
-            </p>
+            <p class="project-problem" data-i18n="projects.oc.problem">When something breaks at home, you ask around for a name, wait for an answer and never know what is a fair price. In OficiosCerca you describe the job once, up to three tradespeople send their price, and you choose by comparing.</p>
 
-            <h4 class="project-sub" data-i18n="projects.builtLabel">Built so far</h4>
+            <h4 class="project-sub" data-i18n="projects.featuresLabel">Key features</h4>
             <ul class="bullets">
-              <li data-i18n="projects.oc.f1">Marketplace connecting clients with trade professionals.</li>
-              <li data-i18n="projects.oc.f2">Role-based authentication with schema validation using Zod.</li>
-              <li data-i18n="projects.oc.f3">Controls against IDOR, plus privacy rules over personal data.</li>
-              <li data-i18n="projects.oc.f4">Database transactions and idempotency for safe retries.</li>
-              <li data-i18n="projects.oc.f5">A suite of 122 automated tests, including integration against a real PostgreSQL instance.</li>
+              <li data-i18n="projects.oc.f1">A demo with no sign-up: enter as the customer, the tradesperson or the owner.</li>
+              <li data-i18n="projects.oc.f2">One request to up to three tradespeople, with prices, dates and what each one includes on a single screen.</li>
+              <li data-i18n="projects.oc.f3">Every tradesperson gets their own painted sign, drawn from their name and trade, and can print it with a QR code that opens their profile.</li>
+              <li data-i18n="projects.oc.f4">Messages, job status, and a review when the work is done.</li>
+              <li data-i18n="projects.oc.f5">A daily screen for the owner: who to verify, which reports to settle and which customers are still waiting.</li>
+              <li data-i18n="projects.oc.f6">More than 220 automated tests, many against a real PostgreSQL database, plus eight journeys through the site in a browser.</li>
             </ul>
 
             <h4 class="project-sub" data-i18n="projects.roleLabel">My role &amp; technical decisions</h4>
-            <p data-i18n="projects.oc.role">
-              I'm building it with Next.js, TypeScript, Prisma and PostgreSQL. The test suite
-              exhaustively validates permissions and state transitions, because on a marketplace
-              an authorization mistake exposes one user's data to another — that risk drove most
-              of the design decisions.
-            </p>
+            <p data-i18n="projects.oc.role">I'm designing and building it on my own. Permissions live inside each database query, so asking for someone else's request answers "not found" instead of confirming it exists. A customer's approximate address is only seen by the tradespeople they asked. Accepting a quote is a single transaction, so a double click can't accept it twice. The repository explains each decision.</p>
 
             <ul class="tech-list" data-i18n-aria-label="projects.techLabel" aria-label="Technologies used">
-              <li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li>
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li>
+              <li>Zod</li><li>Auth.js</li><li>Playwright</li><li>Vercel</li>
             </ul>
 
+            <p class="project-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>
+              <span data-i18n="projects.oc.note">The people, prices and reviews in the demo are made up, and the data resets itself.</span>
+            </p>
+
             <div class="project-links">
+              <a class="btn btn-primary btn-sm" href="https://oficios-cerca.vercel.app" target="_blank" rel="noopener noreferrer"
+                 data-i18n-aria-label="projects.oc.demoAria" aria-label="Try the demo — OficiosCerca">
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+                <span data-i18n="projects.tryDemo">Try the demo</span>
+              </a>
               <a class="btn btn-ghost btn-sm" href="https://github.com/AgustinMartinezSM/oficios-cerca" target="_blank" rel="noopener noreferrer"
                  data-i18n-aria-label="projects.oc.codeAria" aria-label="View code — OficiosCerca">
                 <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
